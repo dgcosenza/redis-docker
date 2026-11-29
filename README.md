@@ -57,9 +57,9 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 35.5 MB, arm64: 35.9 MB` |
-| Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/redis@sha256:b629816d880fdc74ffd2d340de26b7632e939ebacae94639daa2729300219fbd` |
-| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:b629816d880fdc74ffd2d340de26b7632e939ebacae94639daa2729300219fbd` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published multi-arch digest | `dgcosenza/redis@sha256:515b12ab73d0b91e49295fae591bbfcca2150aac9e52b3d97e312a9e2df8bb91` |
+| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:515b12ab73d0b91e49295fae591bbfcca2150aac9e52b3d97e312a9e2df8bb91` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 
