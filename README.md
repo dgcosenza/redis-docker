@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/redis-docker?logo=github)](https://github.com/dgcosenza/redis-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/redis?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/redis)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/redis/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/redis)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/redis-docker/pkgs/container/redis)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/redis-docker/pkgs/container/redis)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/redis-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-AGPL--3.0--only-green?logo=opensourceinitiative&logoColor=white)](https://github.com/redis/redis/blob/unstable/LICENSE.txt)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/redis-docker?logo=github)](https://github.com/dgcosenza/redis-docker/issues)
@@ -33,6 +33,7 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 
 - **Docker Hub:** [`dgcosenza/redis`](https://hub.docker.com/r/dgcosenza/redis)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/redis`](https://github.com/dgcosenza/redis-docker/pkgs/container/redis) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/redis`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/redis-docker`](https://github.com/dgcosenza/redis-docker)
 - **Upstream Application:** [`redis/redis`](https://github.com/redis/redis) (`AGPL-3.0-only` elected from Redis 8 tri-license)
 
@@ -60,6 +61,7 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/redis@sha256:a53aafde1e1f6e6f65e893cac5a575b2517ad4310e6f65e0ac2fba6f98515d66` |
 | GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:a53aafde1e1f6e6f65e893cac5a575b2517ad4310e6f65e0ac2fba6f98515d66` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/redis@sha256:a53aafde1e1f6e6f65e893cac5a575b2517ad4310e6f65e0ac2fba6f98515d66` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 
