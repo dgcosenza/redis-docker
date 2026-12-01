@@ -33,7 +33,7 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 
 - **Docker Hub:** [`dgcosenza/redis`](https://hub.docker.com/r/dgcosenza/redis)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/redis`](https://github.com/dgcosenza/redis-docker/pkgs/container/redis) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/redis`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/redis`](https://gitlab.com/dgcosenza/containers/container_registry/13089916) (identical signed digest)
 - **Source Repository:** [`dgcosenza/redis-docker`](https://github.com/dgcosenza/redis-docker)
 - **Upstream Application:** [`redis/redis`](https://github.com/redis/redis) (`AGPL-3.0-only` elected from Redis 8 tri-license)
 
@@ -45,7 +45,7 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 
 - **Drop-in replacement for official `redis:8`:** Preserves `docker-entrypoint.sh`, `/data` volume, `redis` (`999:999`), port `6379`, and `REDISCLI_AUTH` authentication — while running **non-root by default** under `tini`.
 - **Rootless & read-only rootfs ready:** Verified natively on both architectures under `--read-only --cap-drop ALL --security-opt no-new-privileges:true`.
-- **Hardened supply chain:** Hadolint + Gitleaks preflight, native multi-arch smoke tests, strict Dive efficiency gate (`>= 95%`, `<= 5%` wasted), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, dual-registry publishing, and signed GitHub Releases.
+- **Hardened supply chain:** Hadolint + Gitleaks preflight, native multi-arch smoke tests, strict Dive efficiency gate (`>= 95%`, `<= 5%` wasted), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, multi-registry publishing, and signed GitHub Releases.
 
 ---
 
@@ -72,7 +72,7 @@ Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`,
 
 ## Supported Tags & Tag Policy
 
-Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/redis`) and **GHCR** (`ghcr.io/dgcosenza/redis`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/redis-docker/releases):
+Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/redis`), **GHCR** (`ghcr.io/dgcosenza/redis`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/redis`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/redis-docker/releases):
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -88,6 +88,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/red
 image: dgcosenza/redis:8.12.0@sha256:<digest>
 # or via GitHub Container Registry (identical digest):
 image: ghcr.io/dgcosenza/redis:8.12.0@sha256:<digest>
+# or via GitLab Container Registry (identical digest):
+image: registry.gitlab.com/dgcosenza/containers/redis:8.12.0@sha256:<digest>
 ```
 
 ---
@@ -177,7 +179,7 @@ Requiring an exact `PONG` line guarantees fail-closed detection on `NOAUTH`, `WR
 
 ## Supply-Chain Verification
 
-Every published digest (multi-arch index and per-architecture manifests) on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest (multi-arch index and per-architecture manifests) across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -192,6 +194,12 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/redis-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   dgcosenza/redis:latest
+
+# Or against GitLab Container Registry (identical digest):
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/redis-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  registry.gitlab.com/dgcosenza/containers/redis:latest
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations
@@ -256,7 +264,7 @@ docker buildx build \
 1. **Preflight & upstream check:** Runs public-content checks, **Hadolint**, and **Gitleaks**; resolves the latest stable Redis 8.x release via authenticated GitHub API, fetches its official SHA-256 from `redis/redis-hashes`, resolves the latest `debian:trixie-slim` digest, diffs against `versions.json`, and emits `upstream-changes.md`.
 2. **Multi-arch no-cache rebuild:** Compiles Redis natively on `linux/amd64` and `linux/arm64` runners with `--no-cache` on schedule and full Debian 13 `apt-get upgrade`.
 3. **Smoke, Dive & vulnerability gates:** Runs [`tests/smoke.sh`](https://github.com/dgcosenza/redis-docker/blob/main/tests/smoke.sh) natively on both architectures (`--read-only --cap-drop ALL`, plain + `REDISCLI_AUTH`, `SET`/`GET`/`SAVE`, negative tests), enforces the strict **Dive** efficiency gate (`>= 95%`, `<= 5%` wasted), generates **Syft** SPDX + CycloneDX SBOMs, and gates publication on **0 fixable findings of any severity** in both **Trivy** and **Grype** (SBOM scan).
-4. **Dual-registry publish & signing:** Assembles the multi-arch OCI index on **GHCR** (`ghcr.io/dgcosenza/redis`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/redis`) with tags `latest`, `8`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; keyless-signs digests and attaches SPDX/CycloneDX SBOM attestations via **Cosign** OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release**.
+4. **Multi-registry publish & signing:** Assembles the multi-arch OCI index on **GHCR** (`ghcr.io/dgcosenza/redis`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/redis`) and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/redis`) with tags `latest`, `8`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; keyless-signs digests and attaches SPDX/CycloneDX SBOM attestations via **Cosign** OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release**.
 5. **Automated documentation sync:** Commits updated `versions.json`, the README `Current Versions` block, and a dated `CHANGELOG.md` entry via `github-actions[bot]` (`[skip ci]`), then syncs the Docker Hub overview and short description.
 6. **Failure alerting:** Opens or updates a single GitHub issue labeled `ci-failure` on any `main` or scheduled failure, and closes it automatically on the next green run.
 
