@@ -6,6 +6,17 @@ All notable changes to this image are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and image tags track
 the upstream stable Redis 8.x release version.
 
+## [8.12.1] - 2026-12-05
+
+### Automated Daily Build
+- Verified components: Redis `8.12.1`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - Update urgency: `HIGH`: There are critical bugs that may affect a subset of users.
+  - #16307 With TLS enabled, clients could hang in the TLS handshake (and stay in `CLIENT LIST`) once the server had more than 1024 connections, due to an out-of-bounds read in the...
+- CVEs resolved since previous scan: `CVE-2026-107494`, `CVE-2026-124709`.
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/redis@sha256:81ef21e26722b7f8822bef6ff4e95636b8596308eb6570fa01a4f54be84bf43d` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
 ## [8.12.0] - 2026-12-04
 
 ### Automated Daily Build

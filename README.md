@@ -54,18 +54,22 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| Redis | `8.12.0` |
+| Redis | `8.12.1` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 35.5 MB, arm64: 35.9 MB` |
-| Last verified build (UTC) | `2026-12-04` |
-| Published multi-arch digest | `dgcosenza/redis@sha256:c31c295fb347460bb242ac9be06f7d047d8d0f9aac1ff96965f6a4b78be1f0c7` |
-| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:c31c295fb347460bb242ac9be06f7d047d8d0f9aac1ff96965f6a4b78be1f0c7` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/redis@sha256:c31c295fb347460bb242ac9be06f7d047d8d0f9aac1ff96965f6a4b78be1f0c7` |
+| Last verified build (UTC) | `2026-12-05` |
+| Published multi-arch digest | `dgcosenza/redis@sha256:81ef21e26722b7f8822bef6ff4e95636b8596308eb6570fa01a4f54be84bf43d` |
+| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:81ef21e26722b7f8822bef6ff4e95636b8596308eb6570fa01a4f54be84bf43d` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/redis@sha256:81ef21e26722b7f8822bef6ff4e95636b8596308eb6570fa01a4f54be84bf43d` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
 
-Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-107494`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-124709`, `CVE-2026-16742`, `CVE-2026-54369`, `CVE-2026-76642`, `CVE-2026-78408` (+3 more in CI artifacts).
+**Recent upstream changes:**
+- Update urgency: `HIGH`: There are critical bugs that may affect a subset of users.
+- #16307 With TLS enabled, clients could hang in the TLS handshake (and stay in `CLIENT LIST`) once the server had more than 1024 connections, due to an out-of-bounds read in the...
+
+Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-16742`, `CVE-2026-54369`, `CVE-2026-76642`, `CVE-2026-78408`, `CVE-2026-78409`, `CVE-2026-78410` (+1 more in CI artifacts).
 <!-- versions:end -->
 
 ---
