@@ -58,16 +58,12 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 35.5 MB, arm64: 35.9 MB` |
-| Last verified build (UTC) | `2026-12-05` |
-| Published multi-arch digest | `dgcosenza/redis@sha256:81ef21e26722b7f8822bef6ff4e95636b8596308eb6570fa01a4f54be84bf43d` |
-| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:81ef21e26722b7f8822bef6ff4e95636b8596308eb6570fa01a4f54be84bf43d` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/redis@sha256:81ef21e26722b7f8822bef6ff4e95636b8596308eb6570fa01a4f54be84bf43d` |
+| Last verified build (UTC) | `2026-12-06` |
+| Published multi-arch digest | `dgcosenza/redis@sha256:1d31adf14d8aecb6f6b10a4c49d8e0f7a8cc02c5a89b78f40caae02f3eae1e36` |
+| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:1d31adf14d8aecb6f6b10a4c49d8e0f7a8cc02c5a89b78f40caae02f3eae1e36` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/redis@sha256:1d31adf14d8aecb6f6b10a4c49d8e0f7a8cc02c5a89b78f40caae02f3eae1e36` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
-
-**Recent upstream changes:**
-- Update urgency: `HIGH`: There are critical bugs that may affect a subset of users.
-- #16307 With TLS enabled, clients could hang in the TLS handshake (and stay in `CLIENT LIST`) once the server had more than 1024 connections, due to an out-of-bounds read in the...
 
 Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-16742`, `CVE-2026-54369`, `CVE-2026-76642`, `CVE-2026-78408`, `CVE-2026-78409`, `CVE-2026-78410` (+1 more in CI artifacts).
 <!-- versions:end -->
