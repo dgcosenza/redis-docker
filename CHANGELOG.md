@@ -6,6 +6,15 @@ All notable changes to this image are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and image tags track
 the upstream stable Redis 8.x release version.
 
+## [8.12.1] - 2026-12-07
+
+### Automated Daily Build
+- Verified components: Redis `8.12.1`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: refreshed base OS, dependencies, and supply-chain attestations.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (11 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/redis@sha256:0e64cca0ace66593529fa0ed8c6bb48963e8a4856675b6e0a25be881c3965637` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
 ## [8.12.1] - 2026-12-06
 
 ### Automated Daily Build
