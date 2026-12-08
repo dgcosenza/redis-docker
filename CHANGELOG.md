@@ -6,6 +6,20 @@ All notable changes to this image are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and image tags track
 the upstream stable Redis 8.x release version.
 
+## [8.12.2] - 2026-12-08
+
+### Automated Daily Build
+- Verified components: Redis `8.12.2`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - Update urgency: `SECURITY`: There are security fixes in the release.
+  - Lua debugger (`SCRIPT DEBUG`) I/O was bound to a global connection rather than the client running the script, which could allow access across ACL users and lead to a use-after-free
+  - Sentinel: a run ID or address received in a hello message was written to `sentinel.conf` unquoted, so a crafted value could inject lines into the config file, which may lead to...
+  - ACL: after a client's user was deleted or its authentication was revoked, commands it still ran (queued in `MULTI`/`EXEC`, or a blocked command woken before the client was freed...
+  - Vector Sets: Deeply nested JSON used in Vector Set queries could cause the server to crash
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (11 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/redis@sha256:69faab7c2caf2453f3a737fc5b2b4273ba196ece0232d8c5db2b17cb911cad25` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
 ## [8.12.1] - 2026-12-07
 
 ### Automated Daily Build
