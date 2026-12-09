@@ -58,19 +58,12 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 35.5 MB, arm64: 35.9 MB` |
-| Last verified build (UTC) | `2026-12-08` |
-| Published multi-arch digest | `dgcosenza/redis@sha256:69faab7c2caf2453f3a737fc5b2b4273ba196ece0232d8c5db2b17cb911cad25` |
-| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:69faab7c2caf2453f3a737fc5b2b4273ba196ece0232d8c5db2b17cb911cad25` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/redis@sha256:69faab7c2caf2453f3a737fc5b2b4273ba196ece0232d8c5db2b17cb911cad25` |
+| Last verified build (UTC) | `2026-12-09` |
+| Published multi-arch digest | `dgcosenza/redis@sha256:2ea69923324de8303bdf4448fc89e5a656a29e0cfbabdf2135a0c503e3f401e5` |
+| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:2ea69923324de8303bdf4448fc89e5a656a29e0cfbabdf2135a0c503e3f401e5` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/redis@sha256:2ea69923324de8303bdf4448fc89e5a656a29e0cfbabdf2135a0c503e3f401e5` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
-
-**Recent upstream changes:**
-- Update urgency: `SECURITY`: There are security fixes in the release.
-- Lua debugger (`SCRIPT DEBUG`) I/O was bound to a global connection rather than the client running the script, which could allow access across ACL users and lead to a use-after-free
-- Sentinel: a run ID or address received in a hello message was written to `sentinel.conf` unquoted, so a crafted value could inject lines into the config file, which may lead to...
-- ACL: after a client's user was deleted or its authentication was revoked, commands it still ran (queued in `MULTI`/`EXEC`, or a blocked command woken before the client was freed...
-- Vector Sets: Deeply nested JSON used in Vector Set queries could cause the server to crash
 
 Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-16742`, `CVE-2026-54369`, `CVE-2026-76642`, `CVE-2026-78408`, `CVE-2026-78409`, `CVE-2026-78410` (+1 more in CI artifacts).
 <!-- versions:end -->
