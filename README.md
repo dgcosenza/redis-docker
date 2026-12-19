@@ -59,14 +59,14 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 35.5 MB, arm64: 35.9 MB` |
-| Last verified build (UTC) | `2026-12-18` |
-| Published multi-arch digest | `dgcosenza/redis@sha256:e7c964a06ea0cac4bd65a4bef93d0ea095529ed9389aadc6abd5ed185e963249` |
-| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:e7c964a06ea0cac4bd65a4bef93d0ea095529ed9389aadc6abd5ed185e963249` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/redis@sha256:e7c964a06ea0cac4bd65a4bef93d0ea095529ed9389aadc6abd5ed185e963249` |
+| Last verified build (UTC) | `2026-12-19` |
+| Published multi-arch digest | `dgcosenza/redis@sha256:bd55a549a17281ec106ac3c7fef5956c63506bfebaf3bf0d662be6d69115f8ad` |
+| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:bd55a549a17281ec106ac3c7fef5956c63506bfebaf3bf0d662be6d69115f8ad` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/redis@sha256:bd55a549a17281ec106ac3c7fef5956c63506bfebaf3bf0d662be6d69115f8ad` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 
-Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-16742`, `CVE-2026-54369`, `CVE-2026-76642`, `CVE-2026-78408`, `CVE-2026-78409` (+3 more in CI artifacts).
+Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-154739`, `CVE-2026-154740`, `CVE-2026-16742`, `CVE-2026-54369`, `CVE-2026-76642` (+5 more in CI artifacts).
 <!-- versions:end -->
 
 ---
