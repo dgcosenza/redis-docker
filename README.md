@@ -29,6 +29,7 @@
 [![Upstream License](https://img.shields.io/badge/upstream-AGPL--3.0--only-green?logo=opensourceinitiative&logoColor=white)](https://github.com/redis/redis/blob/unstable/LICENSE.txt)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/redis-docker?logo=github)](https://github.com/dgcosenza/redis-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+[![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
 A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image of [Redis 8](https://redis.io/) with TLS (`BUILD_TLS=yes`), zstd replication compression (`BUILD_COMPRESSION=yes`), and jemalloc, maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -82,6 +83,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/red
 | `<version>` (e.g. `8.12.0`) | Moving | Latest verified Debian 13 security rebuild of that Redis release. |
 | `8` | Moving | Latest verified Redis 8.x stable build. |
 | `latest` | Moving | Latest verified build tracking the newest official Redis 8 release. |
+
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable digest:
 
