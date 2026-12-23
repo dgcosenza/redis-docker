@@ -133,7 +133,7 @@ jobs:
           RELS_JSON="$(api 'https://api.github.com/repos/redis/redis/releases?per_page=30')"
           REDIS_VER="${INPUT_REDIS}"
           if [ -z "$REDIS_VER" ]; then
-            REDIS_VER="$(printf '%s' "$RELS_JSON"               | jq -r '[.[] | select(.prerelease == false and .draft == false) | .tag_name | select(test("^8\\.[0-9]+\\.[0-9]+$"))] | .[0] // empty')"
+            REDIS_VER="$(printf '%s' "$RELS_JSON"               | jq -r '[.[] | select(.prerelease == false and .draft == false) | .tag_name | select(test("^8\\.[0-9]+\\.[0-9]+$"))] | sort_by(split(".") | map(tonumber)) | last // empty')"
           fi
           test -n "$REDIS_VER" || REDIS_VER="${REDIS_VERSION_DEFAULT}"
 
