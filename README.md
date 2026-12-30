@@ -60,10 +60,10 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 35.5 MB, arm64: 35.9 MB` |
-| Last verified build (UTC) | `2026-12-29` |
-| Published multi-arch digest | `dgcosenza/redis@sha256:acb0921d632d87a6e08f6ac25472b5b83cba699f85b2ee14d09c94f65931dc2a` |
-| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:acb0921d632d87a6e08f6ac25472b5b83cba699f85b2ee14d09c94f65931dc2a` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/redis@sha256:acb0921d632d87a6e08f6ac25472b5b83cba699f85b2ee14d09c94f65931dc2a` |
+| Last verified build (UTC) | `2026-12-30` |
+| Published multi-arch digest | `dgcosenza/redis@sha256:5b763c05603c5c692f69bbd9d4d39ea38028e2b922bf3543a53cfed5c7a29432` |
+| GHCR mirror | `ghcr.io/dgcosenza/redis@sha256:5b763c05603c5c692f69bbd9d4d39ea38028e2b922bf3543a53cfed5c7a29432` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/redis@sha256:5b763c05603c5c692f69bbd9d4d39ea38028e2b922bf3543a53cfed5c7a29432` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
 
