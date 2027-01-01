@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (Databases & Caches):** High-speed in-memory key-value data store (Redis 8) used for application caching, session storage, rate limiting, pub/sub messaging, and job queues.
+
 A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image of [Redis 8](https://redis.io/) with TLS (`BUILD_TLS=yes`), zstd replication compression (`BUILD_COMPRESSION=yes`), and jemalloc, maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/redis`](https://hub.docker.com/r/dgcosenza/redis)
@@ -45,7 +47,7 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 
 `dgcosenza/redis` compiles official SHA-256-verified Redis 8 source releases on **Debian 13 (`trixie-slim`)** for both `linux/amd64` and `linux/arm64`:
 
-- **Drop-in replacement for official `redis:8`:** Preserves `docker-entrypoint.sh`, `/data` volume, `redis` (`999:999`), port `6379`, and `REDISCLI_AUTH` authentication — while running **non-root by default** under `tini`.
+- **Drop-in replacement for official `redis:8`:** Preserves `docker-entrypoint.sh`, `/data` volume, `redis` (`999:999`), port `6379`, and `REDISCLI_AUTH` authentication - while running **non-root by default** under `tini`.
 - **Rootless & read-only rootfs ready:** Verified natively on both architectures under `--read-only --cap-drop ALL --security-opt no-new-privileges:true`.
 - **Hardened supply chain:** Hadolint + Gitleaks preflight, native multi-arch smoke tests, strict Dive efficiency gate (`>= 95%`, `<= 5%` wasted), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, multi-registry publishing, and signed GitHub Releases.
 
@@ -84,7 +86,7 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/red
 | `8` | Moving | Latest verified Redis 8.x stable build. |
 | `latest` | Moving | Latest verified build tracking the newest official Redis 8 release. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable digest:
 
@@ -287,8 +289,8 @@ docker buildx build \
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, entrypoint, CI workflows, scripts, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/redis-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Bundled upstream software — Redis 8 (`upstream: AGPL-3.0-only`):** Redis 8 is tri-licensed under AGPLv3, RSALv2, and SSPLv1; this image elects the [GNU Affero General Public License v3 (`AGPL-3.0-only`)](https://github.com/redis/redis/blob/unstable/LICENSE.txt).
+- **Container packaging, entrypoint, CI workflows, scripts, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/redis-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Bundled upstream software - Redis 8 (`upstream: AGPL-3.0-only`):** Redis 8 is tri-licensed under AGPLv3, RSALv2, and SSPLv1; this image elects the [GNU Affero General Public License v3 (`AGPL-3.0-only`)](https://github.com/redis/redis/blob/unstable/LICENSE.txt).
 
 Full notices are preserved inside the image (`/usr/share/doc/redis-notices/`) and in [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/redis-docker/blob/main/THIRD-PARTY-NOTICES.md).
 
